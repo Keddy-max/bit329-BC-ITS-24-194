@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Personal profile of Prince Ked Agbemenu, an Information Technology student at Takoradi Technical University.">
+  <meta name="theme-color" content="#10233f">
+  <title>Prince Ked Agbemenu | Student Profile</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --navy: #10233f;
+      --navy-deep: #0b1930;
+      --blue: #3b82c4;
+      --blue-pale: #eaf3fb;
+      --ink: #24344a;
+      --muted: #63748a;
+      --paper: #ffffff;
+      --canvas: #f4f7fb;
+      --line: #e2eaf2;
+      --shadow: 0 18px 48px rgba(16, 35, 63, .08);
+      --radius: 18px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background: var(--canvas);
+      color: var(--ink);
+      font-family: Inter, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; }
+
+    a:focus-visible {
+      outline: 3px solid #79b9ed;
+      outline-offset: 4px;
+      border-radius: 4px;
+    }
+
+    .skip-link {
+      position: absolute;
+      top: -50px;
+      left: 16px;
+      z-index: 10;
+      padding: 10px 14px;
+      background: var(--paper);
+      color: var(--navy);
+      border-radius: 8px;
+    }
+
+    .skip-link:focus { top: 12px; }
+
+    .site-header {
+      background: var(--navy);
+      color: var(--paper);
+    }
+
+    .nav-wrap, .container, .footer-wrap {
+      width: min(1080px, calc(100% - 48px));
+      margin-inline: auto;
+    }
+
+    .nav-wrap {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      color: var(--paper);
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: -.02em;
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: #d3dfed;
+      font-size: .9rem;
+      text-decoration: none;
+      transition: color .2s ease;
+    }
+
+    .nav-links a:hover { color: var(--paper); }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      background: var(--navy);
+      color: var(--paper);
+    }
+
+    .hero::after {
+      position: absolute;
+      top: -180px;
+      right: max(-100px, calc((100vw - 1240px) / 2));
+      width: 480px;
+      height: 480px;
+      border: 1px solid rgba(141, 190, 231, .18);
+      border-radius: 50%;
+      box-shadow: 0 0 0 48px rgba(141, 190, 231, .035), 0 0 0 96px rgba(141, 190, 231, .025);
+      content: "";
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 1;
+      width: min(1080px, calc(100% - 48px));
+      margin-inline: auto;
+      padding: 92px 0 104px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      margin: 0 0 18px;
+      color: #a8c9e7;
+      font-size: .78rem;
+      font-weight: 700;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      width: 24px;
+      height: 2px;
+      background: #70afe4;
+      content: "";
+    }
+
+    h1, h2, h3, p { margin-top: 0; }
+
+    h1 {
+      max-width: 760px;
+      margin-bottom: 20px;
+      font-size: clamp(2.5rem, 6vw, 4.5rem);
+      line-height: 1.08;
+      letter-spacing: -.055em;
+    }
+
+    h1 span { color: #91c4ee; }
+
+    .hero-copy {
+      max-width: 620px;
+      margin-bottom: 0;
+      color: #d5dfeb;
+      font-size: clamp(1rem, 2vw, 1.15rem);
+    }
+
+    main { padding: 0 0 76px; }
+
+    .content-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 24px;
+      margin-top: -34px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .card {
+      padding: 30px;
+      border: 1px solid rgba(226, 234, 242, .9);
+      border-radius: var(--radius);
+      background: var(--paper);
+      box-shadow: var(--shadow);
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 22px 52px rgba(16, 35, 63, .12);
+    }
+
+    .section-label {
+      margin-bottom: 8px;
+      color: var(--blue);
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    h2 {
+      margin-bottom: 14px;
+      color: var(--navy);
+      font-size: 1.55rem;
+      line-height: 1.25;
+      letter-spacing: -.035em;
+    }
+
+    .card p:last-child { margin-bottom: 0; }
+
+    .about-copy { color: var(--muted); }
+
+    .info-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px 22px;
+      margin: 22px 0 0;
+    }
+
+    .info-list div {
+      min-width: 0;
+      padding-top: 13px;
+      border-top: 1px solid var(--line);
+    }
+
+    .info-list dt {
+      margin-bottom: 4px;
+      color: var(--muted);
+      font-size: .76rem;
+      font-weight: 600;
+    }
+
+    .info-list dd {
+      margin: 0;
+      color: var(--navy);
+      font-size: .98rem;
+      font-weight: 650;
+      overflow-wrap: anywhere;
+    }
+
+    .interests {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-top: 24px;
+    }
+
+    .interest-card {
+      padding: 24px;
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      background: var(--paper);
+      transition: border-color .2s ease, transform .2s ease;
+    }
+
+    .interest-card:hover {
+      transform: translateY(-3px);
+      border-color: #b7d4ed;
+    }
+
+    .interest-number {
+      display: inline-grid;
+      width: 34px;
+      height: 34px;
+      margin-bottom: 15px;
+      place-items: center;
+      border-radius: 10px;
+      background: var(--blue-pale);
+      color: #24679f;
+      font-size: .78rem;
+      font-weight: 750;
+    }
+
+    .interest-card h3 {
+      margin-bottom: 7px;
+      color: var(--navy);
+      font-size: 1.02rem;
+    }
+
+    .interest-card p {
+      margin-bottom: 0;
+      color: var(--muted);
+      font-size: .91rem;
+    }
+
+    .interests-section { padding-top: 42px; }
+
+    .interests-section > h2 { margin-bottom: 8px; }
+
+    .section-intro {
+      max-width: 630px;
+      margin-bottom: 0;
+      color: var(--muted);
+    }
+
+    .site-footer {
+      background: var(--navy-deep);
+      color: #d3dfed;
+    }
+
+    .footer-wrap {
+      min-height: 78px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      font-size: .86rem;
+    }
+
+    .footer-wrap p { margin: 0; }
+    .footer-index { color: #9bb2cb; }
+
+    @media (max-width: 760px) {
+      .nav-wrap, .container, .footer-wrap, .hero-inner { width: min(100% - 36px, 600px); }
+      .nav-wrap { min-height: 68px; }
+      .nav-links { gap: 16px; }
+      .nav-links a { font-size: .82rem; }
+      .hero-inner { padding: 76px 0 88px; }
+      .content-grid { grid-template-columns: 1fr; gap: 18px; }
+      .interests { grid-template-columns: 1fr; gap: 12px; }
+      .interest-card { padding: 20px; }
+      .interests-section { padding-top: 36px; }
+    }
+
+    @media (max-width: 480px) {
+      .nav-wrap, .container, .footer-wrap, .hero-inner { width: calc(100% - 32px); }
+      .nav-wrap { align-items: flex-start; flex-direction: column; justify-content: center; gap: 5px; padding: 12px 0; }
+      .nav-links { gap: 18px; }
+      .hero-inner { padding: 65px 0 78px; }
+      .card { padding: 23px; }
+      .info-list { grid-template-columns: 1fr; gap: 13px; }
+      .footer-wrap { min-height: 76px; align-items: flex-start; flex-direction: column; justify-content: center; gap: 2px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="site-header">
+    <nav class="nav-wrap" aria-label="Main navigation">
+      <a class="brand" href="#home">Prince Ked Agbemenu</a>
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#student-info">Student profile</a></li>
+        <li><a href="#interests">Interests</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="hero" id="home" aria-labelledby="welcome-heading">
+    <div class="hero-inner">
+      <p class="eyebrow">Information Technology Student</p>
+      <h1 id="welcome-heading">Welcome to my <span>profile.</span></h1>
+      <p class="hero-copy">I’m Prince Ked Agbemenu, a student at Takoradi Technical University. I’m building a strong foundation in information technology and exploring how thoughtful digital solutions can make a difference.</p>
+    </div>
+  </section>
+
+  <main id="main-content" class="container">
+    <div class="content-grid">
+      <section class="card" id="about" aria-labelledby="about-heading">
+        <p class="section-label">A little about me</p>
+        <h2 id="about-heading">About Me</h2>
+        <p class="about-copy">I’m an Information Technology student who enjoys learning how technology works and how it can solve everyday problems. My studies are helping me grow as a curious, responsible learner, and I look forward to applying what I learn through practical projects.</p>
+      </section>
+
+      <section class="card" id="student-info" aria-labelledby="student-heading">
+        <p class="section-label">At a glance</p>
+        <h2 id="student-heading">Student Information</h2>
+        <dl class="info-list">
+          <div>
+            <dt>Full name</dt>
+            <dd>Prince Ked Agbemenu</dd>
+          </div>
+          <div>
+            <dt>Index number</dt>
+            <dd>BC/ITS/24/194</dd>
+          </div>
+          <div>
+            <dt>Programme</dt>
+            <dd>Information Technology</dd>
+          </div>
+          <div>
+            <dt>Institution</dt>
+            <dd>Takoradi Technical University</dd>
+          </div>
+        </dl>
+      </section>
+    </div>
+
+    <section class="interests-section" id="interests" aria-labelledby="interests-heading">
+      <p class="section-label">What inspires me</p>
+      <h2 id="interests-heading">Technology, programming &amp; the web</h2>
+      <p class="section-intro">I’m interested in the ideas and skills that turn a problem into a useful digital experience.</p>
+      <div class="interests">
+        <article class="interest-card">
+          <span class="interest-number" aria-hidden="true">01</span>
+          <h3>Technology</h3>
+          <p>I enjoy learning how digital tools and systems help people connect, work, and solve problems.</p>
+        </article>
+        <article class="interest-card">
+          <span class="interest-number" aria-hidden="true">02</span>
+          <h3>Programming</h3>
+          <p>I’m keen to develop my coding skills and use clear, logical thinking to build useful solutions.</p>
+        </article>
+        <article class="interest-card">
+          <span class="interest-number" aria-hidden="true">03</span>
+          <h3>Web development</h3>
+          <p>I like the creativity of shaping accessible, responsive websites with HTML and CSS.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-wrap">
+      <p>Prince Ked Agbemenu</p>
+      <p class="footer-index">BC/ITS/24/194</p>
+    </div>
+  </footer>
+</body>
+</html>
